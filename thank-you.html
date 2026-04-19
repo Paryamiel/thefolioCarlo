@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Success | BIG BOYS PHOTOGRAPHY</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .thank-you-content {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .timer-bar {
+            width: 250px;
+            height: 6px;
+            background: #eee;
+            margin-top: 25px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .timer-progress {
+            width: 100%;
+            height: 100%;
+            background: var(--main-red);
+            animation: shrink 3s linear forwards;
+        }
+        @keyframes shrink { from { width: 100%; } to { width: 0%; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-text">BIG BOYS PHOTOGRAPHY</div>
+    </header>
+
+    <main class="thank-you-content">
+        <h2 style="color: var(--main-red); font-size: 2.5rem;">SUCCESS!</h2>
+        <p style="font-size: 1.2rem; margin-top: 10px;">Welcome to the crew. Your registration is complete.</p>
+        <p style="color: #777;">Returning to home page in 3 seconds...</p>
+        <div class="timer-bar"><div class="timer-progress"></div></div>
+    </main>
+
+    <script>
+        // Automatic redirect after 3 seconds
+        setTimeout(function() {
+            window.location.href = "index.html";
+        }, 3000);
+    </script>
+</body>
+</html>

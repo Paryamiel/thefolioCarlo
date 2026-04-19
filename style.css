@@ -1,0 +1,235 @@
+/* BIG BOYS PHOTOGRAPHY - OFFICIAL STYLESHEET */
+
+:root {
+    --main-red: #a31a1a;
+    --dark-bg: #1a1a1a;
+    --light-gray: #f9f9f9;
+    /* Theme Variables */
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --section-bg: #ffffff;
+    --card-bg: #f9f9f9;
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #f5f5f5;
+    --section-bg: #1a1a1a;
+    --card-bg: #252525;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, .logo-text {
+    font-family: 'Trebuchet MS', sans-serif;
+    text-transform: uppercase;
+}
+
+/* --- Navigation --- */
+header {
+    background: var(--main-red);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.logo-text {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li { margin-left: 20px; }
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: #000 !important;
+    background: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* Theme Toggle Button */
+.theme-btn {
+    background: #000;
+    color: white;
+    border: 1px solid white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.theme-btn:hover {
+    background: white;
+    color: var(--main-red);
+}
+
+/* --- Layout --- */
+.hero {
+    height: 60vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('assets/car-hero.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 0 20px;
+}
+
+section { 
+    padding: 50px 10%; 
+    background-color: var(--section-bg);
+}
+
+.flex-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.card {
+    flex: 1;
+    min-width: 300px;
+    background: var(--card-bg);
+    padding: 20px;
+    border-left: 5px solid var(--main-red);
+}
+
+.window-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.window-grid img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Form Styling & Red Verification */
+form {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 8px;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+input:not([type="radio"]):not([type="checkbox"]), textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+.error-msg {
+    color: #ff3333;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-top: 5px;
+    display: none;
+}
+
+/* Red text only shows if user types/clicks and field remains invalid */
+input:invalid:not(:placeholder-shown) + .error-msg {
+    display: block;
+}
+
+input:invalid:not(:placeholder-shown) {
+    border: 2px solid #ff3333;
+}
+
+.submit-btn {
+    background: var(--main-red);
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+/* Mini Game Styles */
+#game-container {
+    width: 100%;
+    height: 150px;
+    border: 2px solid var(--main-red);
+    position: relative;
+    overflow: hidden;
+    background: #eee;
+    margin: 20px 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+body.dark-mode #game-container { background: #333; }
+
+#player { position: absolute; bottom: 0; left: 50px; font-size: 30px; }
+#obstacle { position: absolute; bottom: 0; right: -50px; font-size: 25px; }
+
+.jump { animation: jump-anim 0.5s ease; }
+@keyframes jump-anim {
+    0%, 100% { bottom: 0; }
+    50% { bottom: 80px; }
+}
+
+.move-obstacle { animation: move-anim 1.5s infinite linear; }
+@keyframes move-anim {
+    0% { right: -50px; }
+    100% { right: 100%; }
+}
+
+footer {
+    background: var(--dark-bg);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}

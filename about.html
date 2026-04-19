@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Story | BIG BOYS PHOTOGRAPHY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <button id="theme-toggle" class="theme-btn">🌓 Mode</button>
+        <div class="logo-text">BIG BOYS PHOTOGRAPHY</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="register.html">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>The Mobile Revolution</h2>
+            <p>I started <b>Big Boys Photography</b> because I noticed a gap in the car scene. Everyone had expensive cameras, but nobody was pushing the limits of the devices we carry every day.</p>
+            <img src="assets/IMG_0602.JPEG" style="width:35%; margin: 20px 0; border-radius: 8px;">
+            <blockquote>
+                <b>"The best camera is the one that's with you."</b> — Chase Jarvis
+            </blockquote>
+        </section>
+
+        <section>
+            <h2>Baguio Drift: Mini Game</h2>
+            <p>Click the game area or press <b>Space</b> to start and jump!</p>
+            <div id="game-container" onclick="handleGameClick()">
+                <div id="player">🏎️</div>
+                <div id="obstacle">🚧</div>
+            </div>
+        </section>
+
+        <section>
+            <h3>Our Journey</h3>
+            <ol>
+                <li>2024: Started as a hobbyist Instagram page.</li>
+                <li>2025: Partnered with local Baguio car enthusiasts.</li>
+                <li>2026: Launched the Mobile Masterclass series.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 BIG BOYS PHOTOGRAPHY.</p>
+    </footer>
+
+    <script>
+        const player = document.getElementById("player");
+        const obstacle = document.getElementById("obstacle");
+        let isGameStarted = false;
+
+        function handleGameClick() {
+            if (!isGameStarted) startGame();
+            else jump();
+        }
+
+        function startGame() {
+            isGameStarted = true;
+            obstacle.classList.add("move-obstacle");
+        }
+
+        function jump() {
+            if(!player.classList.contains("jump")) {
+                player.classList.add("jump");
+                setTimeout(() => player.classList.remove("jump"), 500);
+            }
+        }
+
+        document.addEventListener("keydown", (e) => { 
+            if(e.code === "Space") {
+                if (!isGameStarted) startGame();
+                jump();
+            }
+        });
+
+        setInterval(() => {
+            if (!isGameStarted) return;
+            let pBottom = parseInt(window.getComputedStyle(player).getPropertyValue("bottom"));
+            let oLeft = obstacle.offsetLeft;
+            if(oLeft < 90 && oLeft > 50 && pBottom <= 30) {
+                isGameStarted = false;
+                obstacle.classList.remove("move-obstacle");
+                alert("Game Over! Watch the road!");
+            }
+        }, 10);
+
+        if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark-mode");
+        document.getElementById("theme-toggle").onclick = () => {
+            document.body.classList.toggle("dark-mode");
+            localStorage.setItem("theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
+        };
+    </script>
+</body>
+</html>
